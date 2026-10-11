@@ -1,0 +1,67 @@
+{
+  "name": "stent",
+  "version": "1.0.0",
+  "description": "Stent - Billing for Distributors. Offline-first desktop billing for area-wise store billing, inventory, payments, and local reports.",
+  "main": "out/main/index.cjs",
+  "author": "Stent",
+  "license": "LICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "tsc --noEmit && electron-vite build",
+    "protect:main": "node scripts/protect-main.cjs",
+    "preview": "electron-vite preview",
+    "dist": "npm run build && npm run protect:main && electron-builder",
+    "dist:win": "set \"CSC_IDENTITY_AUTO_DISCOVERY=false\" && npm run build && npm run protect:main && electron-builder --win --publish never",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^3.0.0",
+    "better-sqlite3": "^11.9.1",
+    "bytenode": "^1.5.7",
+    "clsx": "^2.1.1",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.468.0",
+    "node-machine-id": "^1.1.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^3.0.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "build": {
+    "appId": "com.stent.desktop",
+    "productName": "Stent - Billing for Distributors",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "src/images/logo.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*",
+      "out/main/**/*.jsc"
+    ],
+    "win": {
+      "icon": "src/images/logo.png",
+      "target": "nsis"
+    }
+  }
+}
